@@ -1,1 +1,23 @@
-Welcome to the MonetCompat wiki!
+MonetCompat is an app-level implementation of kdrag0n's Monet custom implementation, used in his [android12-extensions module](https://github.com/kdrag0n/android12-extensions). It supports Android 5.0 and above (in Palette compatibility mode) and Android 8.1 and above in normal mode.
+
+No proprietary Google code is used in this project, and thus it is licensed with the MIT license for use in third party apps.
+
+## Platform Support
+
+As mentioned above, MonetCompat supports Android 5.0 and above. There are however a few of configurations to consider:
+
+| Platform      | Static Wallpaper | Live Wallpaper |
+| ------------- | ---------------- | -------------- |
+| Android 5.0 - 8.0 (no Palette)  | ❌ | ❌ |
+| Android 5.0 - 8.0 (with Palette) | ✔ | ❌ |
+| Android 8.0+ | ✔ | ✔ * |
+
+\* Live Wallpapers must implement [WallpaperService.onComputeColors](https://developer.android.com/reference/android/service/wallpaper/WallpaperService.Engine#onComputeColors()) for color extraction. There's no alternative if they don't. 
+
+## Usage
+
+First, follow the steps on the [Setup](https://github.com/KieronQuinn/MonetCompat/wiki/1:-Setup) page to add the dependency, and set up your Activities to handle Monet
+
+Next, to apply Monet colors to views, check out the [Usage](https://github.com/KieronQuinn/MonetCompat/wiki/2:-Usage) page.
+
+For more advanced usage, including explanations of other fields in MonetCompat, MonetCompatActivity and MonetFragment, see the [Advanced Usage](https://github.com/KieronQuinn/MonetCompat/wiki/3:-Advanced-Usage) page.
