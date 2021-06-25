@@ -8,6 +8,8 @@ MonetAppBarLayout & MonetCollapsingToolbar are custom Views, extending from AppB
 * The large title has a static size, and does not change during the animation
 * The collapsed toolbar has two background color states: transparent (expanded) and secondary background (collapsing/collapsed)
 
+[Example video](https://i.imgur.com/QlsUL1b.mp4)
+
 ### Implementation
 
 ```xml
@@ -45,6 +47,8 @@ MonetAppBarLayout & MonetCollapsingToolbar are custom Views, extending from AppB
 
 MonetToolbar is a toolbar which has two background states: Window background (with no content below it) and secondary background * 0.95 transparency (with content behind). It can be attached to a RecyclerView or NestedScrollView by calling `setupWithScrollableView(ScrollingView)`, and will automatically animate between these two states depending on the scroll of the view. For this reason, you should put it in a FrameLayout (or ConstraintLayout, CoordinatorLayout, etc.) rather than a LinearLayout, and initially have the scrolling view *under* the toolbar.
 
+[Example video](https://i.imgur.com/Xh2zukR.mp4)
+
 ### Implementation
 
 ```xml
@@ -74,6 +78,7 @@ MonetToolbar is a toolbar which has two background states: Window background (wi
 
 MonetSwitch is an AppCompatSwitch that is styled to look like the "primary" switch in the Android 12 settings app:
 
+[Example video](https://i.imgur.com/BBD49VF.mp4)
 
 ### Implementation
 
@@ -88,5 +93,6 @@ MonetSwitch is an AppCompatSwitch that is styled to look like the "primary" swit
 
 In Android 12, scrolling views have a new overscroll effect, which stretches the contents of the view rather than showing a glow effect. MonetCompat provides an optional effect similar to this, which can be applied by calling `enableStretchOverscroll()` on a RecyclerView or NestedScrollView. 
 
+[Example video](https://i.imgur.com/98PAsRs.mp4)
 
 > **Note:** This effect is rendered in software, unlike in Android 12 where it is hardware rendered. It may therefore cause lag in some situations. It is also not recommended to use it on short lists, as the implementation does not cope well with direction changes, due to limitations in system code.
