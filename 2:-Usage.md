@@ -95,3 +95,9 @@ With these methods, you can use the colors as you wish within Views. If you are 
 Pass notifySelf = true to automatically call the listener when it is attached
 
 **`removeMonetColorsChangedListener(MonetColorsListener)`: Remove a listener**
+
+## AlertDialog
+
+MonetCompat supports theming AlertDialog using both the native AlertDialog and the [material-dialogs](https://github.com/afollestad/material-dialogs) library. Simply call `applyMonet()` on the AlertDialog or MaterialDialog to automatically apply Monet colors. If you have disabled recreate mode, these methods will also handle color changes for you.
+
+> **Note:** Due to a system limitation, AlertDialog cannot have more than one onDismissListener attached. As MonetCompat sets its own, you may pass a method to be called on dismiss in `AlertDialog.applyMonet()`
