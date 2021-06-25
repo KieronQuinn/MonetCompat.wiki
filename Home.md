@@ -12,7 +12,7 @@ As mentioned above, MonetCompat supports Android 5.0 and above. There are howeve
 | Android 5.0 - 8.0 (with Palette) | ✔ | ❌ |
 | Android 8.0+ | ✔ | ✔ * |
 
-\* Live Wallpapers must implement [WallpaperService.onComputeColors](https://developer.android.com/reference/android/service/wallpaper/WallpaperService.Engine#onComputeColors()) for color extraction. There's no alternative if they don't. 
+\* Live Wallpapers must implement [WallpaperService.onComputeColors](https://developer.android.com/reference/android/service/wallpaper/WallpaperService.Engine#onComputeColors()) for color extraction.
 
 ## Usage
 
