@@ -16,8 +16,8 @@ As mentioned above, MonetCompat supports Android 5.0 and above. There are howeve
 
 ## Usage
 
-First, follow the steps on the [Setup](https://github.com/KieronQuinn/MonetCompat/wiki/Setup) page to add the dependency, and set up your Activities to handle Monet
+First, follow the steps on the [Setup](https://github.com/KieronQuinn/MonetCompat/wiki/1:-Setup) page to add the dependency, and set up your Activities to handle Monet
 
-Next, to apply Monet colors to views, check out the [Usage](https://github.com/KieronQuinn/MonetCompat/wiki/Usage) page.
+Next, to apply Monet colors to views, check out the [Usage](https://github.com/KieronQuinn/MonetCompat/wiki/2:-Usage) page.
 
-For more advanced usage, including explanations of other fields in MonetCompat, MonetCompatActivity and MonetFragment, see the [Advanced Usage](https://github.com/KieronQuinn/MonetCompat/wiki/Advanced-Usage) page.
+For more advanced usage, including explanations of other fields in MonetCompat, MonetCompatActivity and MonetFragment, see the [Advanced Usage](https://github.com/KieronQuinn/MonetCompat/wiki/3:-Advanced-Usage) page.
