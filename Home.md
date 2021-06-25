@@ -1,4 +1,4 @@
-MonetCompat is an app-level implementation of kdrag0n's Monet custom implementation, used in his [android12-extensions module](https://github.com/kdrag0n/android12-extensions). It supports Android 5.0 and above (in Palette compatibility mode) and Android 8.1 and above in normal mode.
+MonetCompat is an app-level implementation of kdrag0n's custom Monet implementation, used in his [android12-extensions module](https://github.com/kdrag0n/android12-extensions). It supports Android 5.0 and above (in Palette compatibility mode) and Android 8.1 and above in normal mode.
 
 No proprietary Google code is used in this project, and thus it is licensed with the MIT license for use in third party apps.
 
