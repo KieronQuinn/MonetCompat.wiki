@@ -76,9 +76,9 @@ In light mode, this is the accent 1 swatch, shade 700. In dark mode, it's accent
 
 In light mode, this is the accent 2 swatch, shade 100. In dark mode, it's accent 2, shade 100. In the event that MonetCompat is not ready, the default primary color (defaults to android.R.attr.colorPrimary) is returned.
 
-**`getSecondaryColor(Context)` - Returns a color suitable as a secondary color, for darker parts of UI elements, or null**
+**`getSecondaryColor(Context)` - Returns a color suitable as a secondary color, for darker parts of UI elements**
 
-In light mode, this is the accent 2 swatch, shade 300. In dark mode, it's accent 2, shade 400. In the event that MonetCompat is not ready, null will be returned. 
+In light mode, this is the accent 2 swatch, shade 300. In dark mode, it's accent 2, shade 400. In the event that MonetCompat is not ready, the default secondary color (defaults to R.attr.colorPrimaryVariant) is returned.
 
 > **Note:** You can pass an override for the dark mode check into any of the above color methods, if you wish to get a color suitable for displaying in front of a permanently dark background, for example.
 
