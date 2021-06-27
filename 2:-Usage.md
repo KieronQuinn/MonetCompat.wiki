@@ -8,6 +8,7 @@ The easiest way, if you wish to use all the default options, is to extend from `
 class MainFragment: MonetFragment(R.layout.fragment_main){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         view.applyMonetRecursively()   
     }
 
