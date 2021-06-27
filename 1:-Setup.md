@@ -17,6 +17,8 @@ allprojects {
 
 Then add MonetCompat as a dependency to your **app** level build.gradle:
 
+![JitPack badge](https://jitpack.io/v/KieronQuinn/MonetCompat.svg)
+
 ```
 implementation 'com.github.KieronQuinn:MonetCompat:version'
 ```
