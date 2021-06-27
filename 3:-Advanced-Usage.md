@@ -110,7 +110,7 @@ Available options:
 
 **`applyBackgroundColorToMenu`**: Automatically applies the Monet generated *secondary* background color to any Toolbar menus, or the main background color if the secondary background isn't available
 
-> Note: Due to how Toolbar popup menus work, it's not possible with the default implementation to only apply to some menus. You may wish to copy and modify the implementation in your own activity to make it specific to your requirments.
+> **Note:** Due to how Toolbar popup menus work, it's not possible with the default implementation to only apply to some menus. You may wish to copy and modify the implementation in your own activity to make it specific to your requirments.
 
 ## MonetFragment
 
