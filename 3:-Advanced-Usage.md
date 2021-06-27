@@ -1,3 +1,61 @@
+## Replicating MonetCompatActivity
+
+If for whatever reason you are unable to extend from MonetCompatActivity, you can replicate it in your own base activity:
+
+Make sure you implement MonetColorsChangedListener:
+
+```kotlin
+abstract class BaseActivity: AppCompatActivity, MonetColorsChangedListener
+```
+
+Declare mutable and force-unwrapping fields for MonetCompat:
+
+```kotlin
+private var _monet: MonetCompat? = null
+val monet: MonetCompat
+    get() {
+	return if(_monet == null) throw MonetActivityAccessException()
+	else _monet!!
+    }
+```
+
+Set up Monet in your `onCreate`:
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    //This only sets up if needed, otherwise it'll do nothing
+    MonetCompat.setup(this)
+    _monet = MonetCompat.getInstance()
+    //Pass notifySelf=true here for onMonetColorsChanged to be called as soon as colors are available 
+    monet.addMonetColorsChangedListener(this, false)
+    monet.updateMonetColors()
+}
+```
+
+And tear it down in `onDestroy`:
+
+```kotlin
+override fun onDestroy() {
+    super.onDestroy()
+    monet.removeMonetColorsChangedListener(this)
+    _monet = null
+}
+```
+
+To recreate the activity when Monet colors change, call `recreate()` in `onMonetColorsChanged`:
+
+```kotlin
+override fun onMonetColorsChanged(monet: MonetCompat, monetColors: DynamicColorScheme, isInitialChange: Boolean) {
+    //Only recreate if this isn't the initial change, ie. the user has likely changed wallpaper
+    if(!isInitialChange){
+        recreate()
+    }
+}
+```
+
+> **Note:** If you'd prefer to not recreate the activity when colors change, you may handle the change yourself in `onMonetColorsChanged` or in your fragments, rather than calling `recreate()`. Note that `onMonetColorsChanged` will also be called when the colors are initially loaded, with `isInitialChange = false`
+
 ## User-selected Wallpaper Colors
 
 By default, MonetCompat will use the first color returned from `WallpaperManager.getWallpaperColors()` or from Palette when in Palette compatibility mode as the color for Monet to generate swatches. This is usually the most prominent color from the user's wallpaper, but occasionally it may not be what the user wants. In Android 12, with native Monet, the user is able to override the color picked from their wallpaper, and MonetCompat provides this option too.
