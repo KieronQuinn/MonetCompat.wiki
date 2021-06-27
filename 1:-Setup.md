@@ -85,6 +85,37 @@ class MainActivity: MonetCompatActivity() {
 
 Obviously, this has the effect of delaying your app content from displaying to the user until Monet is available - which, while it should be almost instant, may in some cases be a bit slower. How you handle this is up to you, but you may wish to set your theme's `android:windowBackground` to a splash screen if you have not done so already ([see here for an example](https://bignerdranch.com/blog/splash-screens-the-right-way/)), which will continue to be displayed in the interim with this code.
 
-# Fragments
+## Fragments
 
 You may *optionally* extend from [MonetFragment](https://github.com/KieronQuinn/MonetCompat/blob/main/library/src/main/java/com/kieronquinn/monetcompat/app/MonetFragment.kt), if you would like easy access to the MonetCompat instance, or to use `onMonetColorsChanged` as detailed above. Note that in this case, `onMonetColorsChanged` is only useful to you if you have recreate mode disabled in the activity, as the fragment will be destroyed and recreated otherwise.
+
+### Example
+
+**Recreate mode enabled**
+
+```kotlin
+class MainFragment: MonetFragment(R.layout.fragment_main){
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        view.applyMonetRecursively()
+    }
+
+}
+```
+
+**Recreate mode disabled**
+
+```kotlin
+class MainFragment: MonetFragment(R.layout.fragment_main){
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        //Set up your view as normal
+    }
+
+    override fun onMonetColorsChanged(monet: MonetCompat, monetColors: DynamicColorScheme, isInitialChange: Boolean) {
+        //This will apply colors once ready
+        view?.applyMonetRecursively()
+    }
+
+}
+```
