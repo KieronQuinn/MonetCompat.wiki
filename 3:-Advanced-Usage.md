@@ -104,14 +104,14 @@ Available options:
 
 ## MonetCompatActivity
 
-**`applyBackgroundColorToWindow`: Automatically applies the Monet generated background color to the window**
+**`applyBackgroundColorToWindow`**: Automatically applies the Monet generated background color to the window**
 
-**`updateOnCreate`: (defaults to enabled): Disable to prevent calling `MonetCompat.updateMonetColors automatically when the activity is created. In a multi-activity app, you may wish to set this to `false` on activities other than your root to save CPU usage (onMonetColorsChanged and recreate will not be called if the colors don't change, but Monet will still re-generate colors for all activities if this is enabled on them all)
+**`updateOnCreate`**: (defaults to enabled): Disable to prevent calling `MonetCompat.updateMonetColors()` automatically when the activity is created. In a multi-activity app, you may wish to set this to `false` on activities other than your root to save CPU usage (onMonetColorsChanged and recreate will not be called if the colors don't change, but Monet will still re-generate colors for all activities if this is enabled on them all)
 
-**`applyBackgroundColorToMenu`: Automatically applies the Monet generated *secondary* background color to any Toolbar menus, or the main background color if the secondary background isn't available**
+**`applyBackgroundColorToMenu`**: Automatically applies the Monet generated *secondary* background color to any Toolbar menus, or the main background color if the secondary background isn't available
 
 > Note: Due to how Toolbar popup menus work, it's not possible with the default implementation to only apply to some menus. You may wish to copy and modify the implementation in your own activity to make it specific to your requirments.
 
 ## MonetFragment
 
-**`updateOnCreate`: (defaults to disabled): Similar to the above, enable to call `MonetCompat.updateMonetColors automatically when the fragment is created. You may wish to enable this if you are not using `MonetCompatActivity`.
+**`updateOnCreate`**: (defaults to disabled): Similar to the above, enable to call `MonetCompat.updateMonetColors automatically when the fragment is created. You may wish to enable this if you are not using `MonetCompatActivity`.
