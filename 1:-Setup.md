@@ -97,11 +97,14 @@ You may *optionally* extend from [MonetFragment](https://github.com/KieronQuinn/
 class MainFragment: MonetFragment(R.layout.fragment_main){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         view.applyMonetRecursively()
     }
 
 }
 ```
+
+> **Note:** You may also call applyMonetRecursively in onCreateView, for the color changes to be applied to the inflated view before it is even passed to the superclass.
 
 **Recreate mode disabled**
 
@@ -109,6 +112,7 @@ class MainFragment: MonetFragment(R.layout.fragment_main){
 class MainFragment: MonetFragment(R.layout.fragment_main){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         //Set up your view as normal
     }
 
